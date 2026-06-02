@@ -1,0 +1,59 @@
+name: Coffee Shop ERP CI
+
+on:
+  push:
+    branches: [ "main", "staging" ]
+  pull_request:
+    branches: [ "main", "staging" ]
+
+jobs:
+  build-and-test:
+    name: Build and Run Tests
+    runs-on: ubuntu-latest
+    
+    # Membangun service database ephemeral untuk E2E Test
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: erp_user
+          POSTGRES_PASSWORD: erp_password
+          POSTGRES_DB: erp_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Code Quality (Linting)
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm run test
+
+      - name: Run Integration & E2E Tests
+        env:
+          # Arahkan ke ephemeral database yang ada di service atas
+          DATABASE_URL: postgresql://erp_user:erp_password@localhost:5432/erp_test_db?schema=public
+        run: |
+          npm run prisma:generate # Atau typeorm migration (sesuaikan ORM Anda)
+          npm run prisma:migrate
+          npm run test:e2e
+          
+      - name: Build Docker Image (Sanity Check)
+        run: docker build -t coffee-shop-erp-backend:test .

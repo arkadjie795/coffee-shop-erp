@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2021",
+    "rootDir": "./", 
+    "outDir": "./dist",
+    "declaration": true,
+    "sourceMap": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "allowSyntheticDefaultImports": true,
+    "moduleResolution": "node",
+    "types": ["node", "jest"], // 1. TAMBAHKAN 'jest' DI SINI
+    "strict": false,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0"
+  },
+  "include": [
+    "src/**/*",
+    "test/**/*" // 2. TAMBAHKAN 'test/**/*' AGAR FILE TES TERDETEKSI
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
