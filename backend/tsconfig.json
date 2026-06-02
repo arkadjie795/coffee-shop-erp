@@ -13,7 +13,7 @@
     "types": ["node", "jest"], // 1. TAMBAHKAN 'jest' DI SINI
     "strict": false,
     "skipLibCheck": true,
-    "ignoreDeprecations": "6.0"
+    "ignoreDeprecations": "5.0"
   },
   "include": [
     "src/**/*",
