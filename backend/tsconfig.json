@@ -9,15 +9,13 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "allowSyntheticDefaultImports": true,
-    "moduleResolution": "node",
-    "types": ["node", "jest"], // 1. TAMBAHKAN 'jest' DI SINI
+    "types": ["node", "jest"],
     "strict": false,
-    "skipLibCheck": true,
-    "ignoreDeprecations": "5.0"
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*",
-    "test/**/*" // 2. TAMBAHKAN 'test/**/*' AGAR FILE TES TERDETEKSI
+    "test/**/*"
   ],
   "exclude": [
     "node_modules",

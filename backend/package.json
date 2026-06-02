@@ -7,7 +7,9 @@
   "start": "nest start",
   "start:dev": "nest start --watch",
   "start:prod": "node dist/main",
-  "test:e2e": "jest --config ./test/jest-e2e.json"
+  "test:e2e": "jest --config ./test/jest-e2e.json",
+  "verify:local": "bash ../scripts/verify-deployment.sh",
+  "verify:report": "bash ../scripts/verify-deployment.sh > ../deployment-report.txt"
  },
  "dependencies": {
   "@nestjs/common": "^10.0.0",
