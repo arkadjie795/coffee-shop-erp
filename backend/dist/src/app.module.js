@@ -30,7 +30,6 @@ exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            // Tambahkan ConfigModule di baris paling atas dari imports
             config_1.ConfigModule.forRoot({
                 isGlobal: true,
                 envFilePath: '.env',

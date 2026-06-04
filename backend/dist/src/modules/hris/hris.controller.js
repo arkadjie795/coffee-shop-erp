@@ -21,6 +21,15 @@ let HrisController = class HrisController {
     constructor(hrisService) {
         this.hrisService = hrisService;
     }
+    // ==========================================
+    // FITUR 1: REKRUT KARYAWAN (Terbuka untuk Testing)
+    // ==========================================
+    async createEmployee(body) {
+        return this.hrisService.createEmployee(body.name, body.position, body.pin_code, body.tenant_id);
+    }
+    // ==========================================
+    // FITUR 2: ABSENSI (Terlindungi ketat)
+    // ==========================================
     async getQrToken() {
         return this.hrisService.getDynamicQR();
     }
@@ -30,14 +39,23 @@ let HrisController = class HrisController {
 };
 exports.HrisController = HrisController;
 __decorate([
-    (0, common_1.Get)('qr'),
+    (0, common_1.Post)('employee/create'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], HrisController.prototype, "createEmployee", null);
+__decorate([
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, common_1.Get)('attendance/qr'),
     (0, roles_guard_1.Roles)('OWNER', 'MANAGER'),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], HrisController.prototype, "getQrToken", null);
 __decorate([
-    (0, common_1.Post)('scan'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, common_1.Post)('attendance/scan'),
     (0, roles_guard_1.Roles)('BARISTA'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -45,8 +63,8 @@ __decorate([
     __metadata("design:returntype", Promise)
 ], HrisController.prototype, "scanQr", null);
 exports.HrisController = HrisController = __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, common_1.Controller)('hris/attendance'),
+    (0, common_1.Controller)('hris') // Saya ubah rute dasarnya jadi 'hris'
+    ,
     __metadata("design:paramtypes", [hris_service_1.HrisService])
 ], HrisController);
 //# sourceMappingURL=hris.controller.js.map

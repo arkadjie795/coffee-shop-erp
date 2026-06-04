@@ -1,20 +1,23 @@
-import { Module, Global } from '@nestjs/common'; // 1. Tambahkan Global di sini
-import { JwtModule } from '@nestjs/jwt';
-import { AuthService } from './auth.service';
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { JwtModule } from '@nestjs/jwt'; // <--- Ini alat yang dicari satpam
+import { UserEntity } from './user.entity';
 import { AuthController } from './auth.controller';
-// ... import lainnya
+import { AuthService } from './auth.service';
 
-@Global() // 2. WAJIB ADA: Jadikan modul ini global
 @Module({
   imports: [
+    // 1. Mendaftarkan tabel users
+    TypeOrmModule.forFeature([UserEntity]),
+    
+    // 2. Menambahkan alat JWT secara Global agar HrisModule dll tidak error
     JwtModule.register({
-      secret: process.env.JWT_SECRET || 'rahasia-erp-kopi',
+      global: true, 
+      secret: 'rahasia_super_kuat_123', // Harus sama dengan JWT_SECRET di .env
       signOptions: { expiresIn: '1d' },
     }),
-    // ... import lainnya
   ],
   controllers: [AuthController],
   providers: [AuthService],
-  exports: [JwtModule], 
 })
 export class AuthModule {}

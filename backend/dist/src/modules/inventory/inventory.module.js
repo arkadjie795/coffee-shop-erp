@@ -8,6 +8,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InventoryModule = void 0;
 const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm"); // Tambahkan ini
+const inventory_entity_1 = require("./inventory.entity"); // Tambahkan ini
 const inventory_controller_1 = require("./inventory.controller");
 const inventory_service_1 = require("./inventory.service");
 let InventoryModule = class InventoryModule {
@@ -15,7 +17,8 @@ let InventoryModule = class InventoryModule {
 exports.InventoryModule = InventoryModule;
 exports.InventoryModule = InventoryModule = __decorate([
     (0, common_1.Module)({
-        imports: [],
+        // Daftarkan Entity ke dalam imports
+        imports: [typeorm_1.TypeOrmModule.forFeature([inventory_entity_1.InventoryEntity])],
         controllers: [inventory_controller_1.InventoryController],
         providers: [inventory_service_1.InventoryService],
         exports: [inventory_service_1.InventoryService],

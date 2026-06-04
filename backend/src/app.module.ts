@@ -19,7 +19,6 @@ import { TenantMiddleware } from './core/middleware/tenant.middleware';
 
 @Module({
   imports: [
-    // Tambahkan ConfigModule di baris paling atas dari imports
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',

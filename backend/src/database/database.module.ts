@@ -8,15 +8,14 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
-        // Menggunakan operator || (OR) sebagai fallback fail-safe
-        type: configService.get<any>('DB_TYPE') || 'mysql',
-        host: configService.get<string>('DB_HOST') || 'localhost',
-        port: configService.get<number>('DB_PORT') || 3306,
-        username: configService.get<string>('DB_USERNAME') || 'root',
-        password: configService.get<string>('DB_PASSWORD') || '',
-        database: configService.get<string>('DB_DATABASE') || 'coffee_shop_erp',
+        type: 'postgres',
+        host: 'localhost',
+        port: 5434,
+        username: 'erp_user',         // <--- Tulis manual di sini
+        password: 'erp_password',     // <--- Tulis manual di sini
+        database: 'coffee_erp',       // <--- Tulis manual di sini
         autoLoadEntities: true,
-        synchronize: true, // Pastikan tabel otomatis terbuat saat test
+        synchronize: true,
       }),
     }),
   ],

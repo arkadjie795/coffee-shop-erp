@@ -15,29 +15,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.PayrollController = void 0;
 const common_1 = require("@nestjs/common");
 const payroll_service_1 = require("./payroll.service");
-const jwt_auth_guard_1 = require("../../core/guards/jwt-auth.guard");
-const roles_guard_1 = require("../../core/guards/roles.guard");
 let PayrollController = class PayrollController {
     constructor(payrollService) {
         this.payrollService = payrollService;
     }
-    async getPayroll(userId, startDate, endDate) {
-        return this.payrollService.calculatePayroll(userId, startDate, endDate);
+    async generatePayroll(body) {
+        return this.payrollService.calculatePayroll(body.employee_id, body.start_date, body.end_date);
     }
 };
 exports.PayrollController = PayrollController;
 __decorate([
-    (0, common_1.Get)('calculate'),
-    (0, roles_guard_1.Roles)('OWNER', 'MANAGER'),
-    __param(0, (0, common_1.Query)('userId')),
-    __param(1, (0, common_1.Query)('startDate')),
-    __param(2, (0, common_1.Query)('endDate')),
+    (0, common_1.Post)('calculate'),
+    __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String]),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
-], PayrollController.prototype, "getPayroll", null);
+], PayrollController.prototype, "generatePayroll", null);
 exports.PayrollController = PayrollController = __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
     (0, common_1.Controller)('payroll'),
     __metadata("design:paramtypes", [payroll_service_1.PayrollService])
 ], PayrollController);

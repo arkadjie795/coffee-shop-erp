@@ -20,15 +20,14 @@ exports.DatabaseModule = DatabaseModule = __decorate([
                 imports: [config_1.ConfigModule],
                 inject: [config_1.ConfigService],
                 useFactory: (configService) => ({
-                    // Menggunakan operator || (OR) sebagai fallback fail-safe
-                    type: configService.get('DB_TYPE') || 'mysql',
-                    host: configService.get('DB_HOST') || 'localhost',
-                    port: configService.get('DB_PORT') || 3306,
-                    username: configService.get('DB_USERNAME') || 'root',
-                    password: configService.get('DB_PASSWORD') || '',
-                    database: configService.get('DB_DATABASE') || 'coffee_shop_erp',
+                    type: 'postgres',
+                    host: 'localhost',
+                    port: 5434,
+                    username: 'erp_user', // <--- Tulis manual di sini
+                    password: 'erp_password', // <--- Tulis manual di sini
+                    database: 'coffee_erp', // <--- Tulis manual di sini
                     autoLoadEntities: true,
-                    synchronize: true, // Pastikan tabel otomatis terbuat saat test
+                    synchronize: true,
                 }),
             }),
         ],

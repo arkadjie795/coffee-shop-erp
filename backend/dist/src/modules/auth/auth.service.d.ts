@@ -1,12 +1,16 @@
+import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
-import { DataSource } from 'typeorm';
+import { UserEntity } from './user.entity';
 export declare class AuthService {
-    private readonly jwtService;
-    private readonly dataSource;
-    constructor(jwtService: JwtService, dataSource: DataSource);
-    login(email: string, password_hash: string): Promise<{
-        access_token: string;
-        role: any;
-        tenant_id: any;
+    private userRepository;
+    private jwtService;
+    constructor(userRepository: Repository<UserEntity>, jwtService: JwtService);
+    login(email: string, password: string): Promise<{
+        message: string;
+        user: {
+            id: string;
+            email: string;
+        };
+        token: string;
     }>;
 }

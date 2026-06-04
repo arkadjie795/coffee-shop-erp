@@ -7,28 +7,29 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthModule = void 0;
-const common_1 = require("@nestjs/common"); // 1. Tambahkan Global di sini
-const jwt_1 = require("@nestjs/jwt");
-const auth_service_1 = require("./auth.service");
+const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm");
+const jwt_1 = require("@nestjs/jwt"); // <--- Ini alat yang dicari satpam
+const user_entity_1 = require("./user.entity");
 const auth_controller_1 = require("./auth.controller");
-// ... import lainnya
+const auth_service_1 = require("./auth.service");
 let AuthModule = class AuthModule {
 };
 exports.AuthModule = AuthModule;
 exports.AuthModule = AuthModule = __decorate([
-    (0, common_1.Global)() // 2. WAJIB ADA: Jadikan modul ini global
-    ,
     (0, common_1.Module)({
         imports: [
+            // 1. Mendaftarkan tabel users
+            typeorm_1.TypeOrmModule.forFeature([user_entity_1.UserEntity]),
+            // 2. Menambahkan alat JWT secara Global agar HrisModule dll tidak error
             jwt_1.JwtModule.register({
-                secret: process.env.JWT_SECRET || 'rahasia-erp-kopi',
+                global: true,
+                secret: 'rahasia_super_kuat_123', // Harus sama dengan JWT_SECRET di .env
                 signOptions: { expiresIn: '1d' },
             }),
-            // ... import lainnya
         ],
         controllers: [auth_controller_1.AuthController],
         providers: [auth_service_1.AuthService],
-        exports: [jwt_1.JwtModule],
     })
 ], AuthModule);
 //# sourceMappingURL=auth.module.js.map

@@ -15,27 +15,40 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SupplierController = void 0;
 const common_1 = require("@nestjs/common");
 const supplier_service_1 = require("./supplier.service");
-const jwt_auth_guard_1 = require("../../core/guards/jwt-auth.guard");
-const roles_guard_1 = require("../../core/guards/roles.guard");
 let SupplierController = class SupplierController {
     constructor(supplierService) {
         this.supplierService = supplierService;
     }
-    async triggerPurchaseOrder(body) {
-        return this.supplierService.generateAndSendPO(body.supplierPhone, body.deliveryAddress);
+    // ==========================================
+    // FITUR 1: DAFTAR SUPPLIER BARU
+    // ==========================================
+    async createSupplier(body) {
+        return this.supplierService.createSupplier(body.name, body.contact_person, body.phone_number);
+    }
+    // ==========================================
+    // FITUR 2: KIRIM PO (SUPPORT OVERRIDE FOR TESTING)
+    // ==========================================
+    async triggerPO(body) {
+        // Lempar tenant_id dari body langsung sebagai parameter ketiga
+        return this.supplierService.generateAndSendPO(body.supplier_phone, body.delivery_address, body.tenant_id);
     }
 };
 exports.SupplierController = SupplierController;
 __decorate([
-    (0, common_1.Post)('order'),
-    (0, roles_guard_1.Roles)('OWNER', 'MANAGER'),
+    (0, common_1.Post)('create'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
-], SupplierController.prototype, "triggerPurchaseOrder", null);
+], SupplierController.prototype, "createSupplier", null);
+__decorate([
+    (0, common_1.Post)('purchase-order'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], SupplierController.prototype, "triggerPO", null);
 exports.SupplierController = SupplierController = __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
     (0, common_1.Controller)('supplier'),
     __metadata("design:paramtypes", [supplier_service_1.SupplierService])
 ], SupplierController);

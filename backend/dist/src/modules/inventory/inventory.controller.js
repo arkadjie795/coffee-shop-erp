@@ -8,30 +8,49 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InventoryController = void 0;
 const common_1 = require("@nestjs/common");
 const inventory_service_1 = require("./inventory.service");
 const jwt_auth_guard_1 = require("../../core/guards/jwt-auth.guard");
-const roles_guard_1 = require("../../core/guards/roles.guard");
+// RolesGuard dan Roles dihapus dulu sementara
 let InventoryController = class InventoryController {
     constructor(inventoryService) {
         this.inventoryService = inventoryService;
     }
+    // @Roles dihapus
     async getAllInventory() {
         return this.inventoryService.getInventory();
+    }
+    // @Roles dihapus
+    async adjustStock(body) {
+        return this.inventoryService.adjustStock(body.sku, body.amount, body.action);
     }
 };
 exports.InventoryController = InventoryController;
 __decorate([
-    (0, common_1.Get)(),
-    (0, roles_guard_1.Roles)('OWNER', 'MANAGER', 'BARISTA'),
+    (0, common_1.Get)()
+    // @Roles dihapus
+    ,
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", Promise)
 ], InventoryController.prototype, "getAllInventory", null);
+__decorate([
+    (0, common_1.Post)('adjust')
+    // @Roles dihapus
+    ,
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", Promise)
+], InventoryController.prototype, "adjustStock", null);
 exports.InventoryController = InventoryController = __decorate([
-    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard) // <--- SATPAM KTP SAJA YANG JAGA SEKARANG
+    ,
     (0, common_1.Controller)('inventory'),
     __metadata("design:paramtypes", [inventory_service_1.InventoryService])
 ], InventoryController);

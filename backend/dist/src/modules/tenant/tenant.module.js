@@ -8,17 +8,22 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TenantModule = void 0;
 const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm"); // <-- Impor TypeORM
+const tenant_entity_1 = require("./tenant.entity"); // <-- Impor Entity
 const tenant_controller_1 = require("./tenant.controller");
 const tenant_service_1 = require("./tenant.service");
 const tenant_rls_service_1 = require("./tenant-rls.service");
-const auth_module_1 = require("../auth/auth.module"); // 1. Impor AuthModule (Sesuaikan path-nya jika folder auth ada di tempat lain)
+const auth_module_1 = require("../auth/auth.module");
 let TenantModule = class TenantModule {
 };
 exports.TenantModule = TenantModule;
 exports.TenantModule = TenantModule = __decorate([
     (0, common_1.Global)(),
     (0, common_1.Module)({
-        imports: [auth_module_1.AuthModule], // 2. TAMBAHKAN INI: Membuka gerbang agar TenantModule bisa membaca JwtService
+        imports: [
+            auth_module_1.AuthModule,
+            typeorm_1.TypeOrmModule.forFeature([tenant_entity_1.TenantEntity]) // <-- Daftarkan ke TypeORM
+        ],
         controllers: [tenant_controller_1.TenantController],
         providers: [tenant_service_1.TenantService, tenant_rls_service_1.TenantRlsService],
         exports: [tenant_service_1.TenantService, tenant_rls_service_1.TenantRlsService]

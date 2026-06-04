@@ -8,6 +8,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PayrollModule = void 0;
 const common_1 = require("@nestjs/common");
+const typeorm_1 = require("@nestjs/typeorm"); // <-- Impor TypeORM
+const payroll_entity_1 = require("./payroll.entity"); // <-- Impor Entity
 const payroll_controller_1 = require("./payroll.controller");
 const payroll_service_1 = require("./payroll.service");
 let PayrollModule = class PayrollModule {
@@ -15,6 +17,7 @@ let PayrollModule = class PayrollModule {
 exports.PayrollModule = PayrollModule;
 exports.PayrollModule = PayrollModule = __decorate([
     (0, common_1.Module)({
+        imports: [typeorm_1.TypeOrmModule.forFeature([payroll_entity_1.PayrollEntity])], // <-- Daftarkan
         controllers: [payroll_controller_1.PayrollController],
         providers: [payroll_service_1.PayrollService],
         exports: [payroll_service_1.PayrollService]

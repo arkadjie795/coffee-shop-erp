@@ -1,12 +1,17 @@
 import { Module, Global } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm'; // <-- Impor TypeORM
+import { TenantEntity } from './tenant.entity'; // <-- Impor Entity
 import { TenantController } from './tenant.controller';
 import { TenantService } from './tenant.service';
 import { TenantRlsService } from './tenant-rls.service';
-import { AuthModule } from '../auth/auth.module'; // 1. Impor AuthModule (Sesuaikan path-nya jika folder auth ada di tempat lain)
+import { AuthModule } from '../auth/auth.module';
 
 @Global()
 @Module({
- imports: [AuthModule], // 2. TAMBAHKAN INI: Membuka gerbang agar TenantModule bisa membaca JwtService
+ imports: [
+   AuthModule,
+   TypeOrmModule.forFeature([TenantEntity]) // <-- Daftarkan ke TypeORM
+ ],
  controllers: [TenantController],
  providers: [TenantService, TenantRlsService],
  exports: [TenantService, TenantRlsService]

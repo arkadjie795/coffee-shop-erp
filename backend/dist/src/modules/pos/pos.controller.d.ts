@@ -7,4 +7,13 @@ export declare class PosController {
     }): Promise<{
         synced_ids: string[];
     }>;
+    testCreateOrder(body: {
+        tenant_id: string;
+        cashier_id: string;
+        total_amount: number;
+        payment_method: string;
+    }): Promise<{
+        message: string;
+        data: import("./order.entity").OrderEntity;
+    }>;
 }

@@ -2,9 +2,12 @@ import { AuthService } from './auth.service';
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
-    signIn(signInDto: Record<string, any>): Promise<{
-        access_token: string;
-        role: any;
-        tenant_id: any;
+    login(body: any): Promise<{
+        message: string;
+        user: {
+            id: string;
+            email: string;
+        };
+        token: string;
     }>;
 }

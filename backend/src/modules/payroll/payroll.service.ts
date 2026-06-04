@@ -1,27 +1,34 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { TenantRlsService } from '../tenant/tenant-rls.service';
 import { ClsService } from 'nestjs-cls';
+import { PayrollEntity } from './payroll.entity';
 
 @Injectable()
 export class PayrollService {
  constructor(
   private rlsService: TenantRlsService,
-  private cls: ClsService
+  private cls: ClsService,
+  @InjectRepository(PayrollEntity)
+  private payrollRepository: Repository<PayrollEntity>,
  ) {}
 
- async calculatePayroll(userId: string, startDate: string, endDate: string) {
+ async calculatePayroll(employeeId: string, startDate: string, endDate: string) {
   return this.rlsService.execute(async (manager) => {
+   // 1. Ambil hourly_rate dari tabel employees
    const userResult = await manager.query(
-    `SELECT hourly_rate FROM users WHERE id = $1`,
-    [userId]
+    `SELECT hourly_rate FROM employees WHERE id = $1`,
+    [employeeId]
    );
 
    if (!userResult || userResult.length === 0) {
-    throw new BadRequestException('Karyawan tidak ditemukan.');
+    throw new BadRequestException('Karyawan tidak ditemukan di database.');
    }
 
    const hourlyRate = parseFloat(userResult[0].hourly_rate);
 
+   // 2. Kalkulasi Absensi
    const attendanceResult = await manager.query(
     `SELECT check_in, check_out, is_valid 
      FROM attendance 
@@ -30,7 +37,7 @@ export class PayrollService {
      AND check_in <= $3 
      AND is_valid = true 
      AND check_out IS NOT NULL`,
-    [userId, startDate, endDate]
+    [employeeId, startDate, endDate]
    );
 
    let totalHours = 0;
@@ -53,14 +60,23 @@ export class PayrollService {
    const overtimePay = totalOvertimeHours * (hourlyRate * 1.5);
    const totalPay = basePay + overtimePay;
 
+   // 3. Simpan ke database Docker
+   const newPayroll = this.payrollRepository.create({
+      employee: { id: employeeId },
+      period_start: startDate,
+      period_end: endDate,
+      total_hours_normal: parseFloat(totalHours.toFixed(2)),
+      total_hours_overtime: parseFloat(totalOvertimeHours.toFixed(2)),
+      base_pay: Math.round(basePay),
+      overtime_pay: Math.round(overtimePay),
+      total_salary: Math.round(totalPay)
+   });
+   
+   await this.payrollRepository.save(newPayroll);
+
    return {
-    user_id: userId,
-    period: { start: startDate, end: endDate },
-    total_hours_normal: totalHours.toFixed(2),
-    total_hours_overtime: totalOvertimeHours.toFixed(2),
-    base_pay: Math.round(basePay),
-    overtime_pay: Math.round(overtimePay),
-    total_salary: Math.round(totalPay)
+    message: "Slip Gaji Berhasil Dicetak & Disimpan!",
+    data: newPayroll
    };
   });
  }
